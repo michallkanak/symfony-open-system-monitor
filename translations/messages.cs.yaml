@@ -1,0 +1,37 @@
+monitor:
+    title: "Open System Monitor"
+    logout: "Odhlásit se"
+    refresh:
+        no_refresh: "Bez obnovení"
+        seconds: "%count%s"
+        minutes: "%count%min"
+    stats:
+        total: "Celkem"
+        healthy: "Funkční"
+        failed: "Selhalo"
+        warning: "Varování"
+    table:
+        monitor_name: "Název monitoru"
+        type: "Typ"
+        schedule: "Plán"
+        last_check: "Poslední kontrola"
+        failures: "chyby"
+    activity:
+        recent: "Nedávná aktivita"
+        entries: "záznamy"
+    status:
+        ok: "OK"
+        failure: "Selhalo"
+        warning: "Varování"
+    updated: "Aktualizováno"
+    no_rules: "Nejsou nakonfigurována žádná pravidla monitorování."
+
+schedule:
+    raw: "%cron%"
+    every_minute: "Každou minutu"
+    every_n_minutes: "Každých %n% min"
+    hourly_at: "Každou hodinu v :%minute%"
+    daily_at: "Každý den v %time%"
+    weekly_at: "Každý týden v %time%"
+    weekly_on: "Týdně"
+    monthly_on: "Měsíčně %day%. dne"

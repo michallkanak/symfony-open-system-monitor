@@ -1,0 +1,37 @@
+monitor:
+    title: "Open System Monitor"
+    logout: "Logout"
+    refresh:
+        no_refresh: "No refresh"
+        seconds: "%count%s"
+        minutes: "%count%min"
+    stats:
+        total: "Total"
+        healthy: "Healthy"
+        failed: "Failed"
+        warning: "Warning"
+    table:
+        monitor_name: "Monitor Name"
+        type: "Type"
+        schedule: "Schedule"
+        last_check: "Last Check"
+        failures: "failures"
+    activity:
+        recent: "Recent Activity"
+        entries: "entries"
+    status:
+        ok: "OK"
+        failure: "Failed"
+        warning: "Warning"
+    updated: "Updated"
+    no_rules: "No monitoring rules configured."
+
+schedule:
+    raw: "%cron%"
+    every_minute: "Every minute"
+    every_n_minutes: "Every %n% min"
+    hourly_at: "Hourly at :%minute%"
+    daily_at: "Daily at %time%"
+    weekly_at: "Weekly at %time%"
+    weekly_on: "Weekly"
+    monthly_on: "Monthly on %day%th"

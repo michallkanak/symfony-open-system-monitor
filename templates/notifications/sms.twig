@@ -1,0 +1,2 @@
+{# SMS notification template (Plain text, short) #}
+{% if is_failure %}[ALERT]{% elseif status == 'warning' %}[WARN]{% elseif status == 'recovery' %}[OK]{% else %}[INFO]{% endif %}{{ title }}:{{ message }}

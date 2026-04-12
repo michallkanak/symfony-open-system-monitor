@@ -1,0 +1,58 @@
+{# Email notification template (HTML version) #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: {% if is_failure %}#dc3545{% elseif status == 'warning' %}#ffc107{% elseif status == 'recovery' %}#28a745{% else %}#007bff{% endif %}; color: white; padding: 20px; border-radius: 5px 5px 0 0; }
+        .content { background: #f8f9fa; padding: 20px; border: 1px solid #dee2e6; }
+        .footer { background: #e9ecef; padding: 15px; font-size: 12px; color: #6c757d; border-radius: 0 0 5px 5px; }
+        .metadata { background: white; padding: 10px; margin-top: 15px; border-left: 3px solid #007bff; }
+        .metadata table { width: 100%; }
+        .metadata td { padding: 5px; }
+        .metadata td:first-child { font-weight: bold; width: 40%; }
+        .status-badge { display: inline-block; padding: 5px 10px; border-radius: 3px; font-weight: bold; }
+        .status-success { background: #d4edda; color: #155724; }
+        .status-failure { background: #f8d7da; color: #721c24; }
+        .status-warning { background: #fff3cd; color: #856404; }
+        .status-recovery { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 style="margin: 0;">{{ title }}</h2>
+            <p style="margin: 5px 0 0 0; opacity: 0.9;">Rule: {{ rule_name }}</p>
+        </div>
+        
+        <div class="content">
+            <span class="status-badge status-{{ status }}">{{ status|upper }}</span>
+            
+            <p style="margin-top: 15px; font-size: 16px;">{{ message }}</p>
+            
+            {% if metadata is not empty %}
+            <div class="metadata">
+                <strong>Details:</strong>
+                <table>
+                    {% for key, value in metadata %}
+                    <tr>
+                        <td>{{ key|replace({'_': ' '})|title }}:</td>
+                        <td>{% if value is iterable %}{{ value|json_encode }}{% else %}{{ value }}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="footer">
+            <p style="margin: 0;">
+                Sent at {{ timestamp|date('Y-m-d H:i:s') }}<br>
+                Symfony Open System Monitor
+            </p>
+        </div>
+    </div>
+</body>
+</html>

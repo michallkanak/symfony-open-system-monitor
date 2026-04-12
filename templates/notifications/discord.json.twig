@@ -1,0 +1,38 @@
+{# Discord notification template (JSON) #}
+{
+    "embeds": [{
+        "title": "{{ title }}",
+        "description": "{{ message }}",
+        "color": {% if is_failure %}15158332{% elseif status == 'warning' %}16776960{% elseif status == 'recovery' %}3066993{% else %}3447003{% endif %},
+        "fields": [
+            {
+                "name": "Rule",
+                "value": "`{{ rule_name }}`",
+                "inline": false
+            },
+            {
+                "name": "Status",
+                "value": "{{ status|upper }}",
+                "inline": true
+            },
+            {
+                "name": "Time",
+                "value": "{{ timestamp|date('Y-m-d H:i:s') }}",
+                "inline": true
+            }
+            {% if metadata is not empty %}
+            {% for key, value in metadata %}
+            ,{
+                "name": "{{ key|replace({'_': ' '})|title }}",
+                "value": "{{ value }}",
+                "inline": true
+            }
+            {% endfor %}
+            {% endif %}
+        ],
+        "footer": {
+            "text": "Symfony Open System Monitor"
+        },
+        "timestamp": "{{ timestamp|date('c') }}"
+    }]
+}

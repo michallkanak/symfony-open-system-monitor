@@ -1,0 +1,15 @@
+{# Telegram notification template (Markdown) #}
+{% if is_failure %}🔴{% elseif status == 'warning' %}⚠️{% elseif status == 'recovery' %}✅{% else %}ℹ️{% endif %} *{{ title }}*
+
+{{ message }}
+
+📋 *Rule:* `{{ rule_name }}`
+🕒 *Time:* {{ timestamp|date('Y-m-d H:i:s') }}
+{% if metadata is not empty %}
+
+*Details:*
+{% for key, value in metadata %}
+• *{{ key|replace({'_': ' '})|title }}:* {% if value is iterable %}{{ value|json_encode }}{% else %}{{ value }}{% endif %}
+
+{% endfor %}
+{% endif %}

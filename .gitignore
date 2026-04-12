@@ -1,0 +1,20 @@
+.idea/
+.vscode/
+vendor/
+var/
+composer.lock
+composer.phar
+.env.local
+.env.*.local
+.env.test
+.phpunit.result.cache
+phpunit.xml
+
+# Docker - ignore all Docker-related files and directories
+/docker/
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# Coverage
+/coverage/

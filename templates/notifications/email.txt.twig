@@ -1,0 +1,18 @@
+{# Plain text email notification template #}
+Monitor Alert: {{ rule_name }}
+
+Status: {{ status|upper }}
+Message: {{ message }}
+
+{% if metadata is not empty %}
+Details:
+{% for key, value in metadata %}
+  - {{ key|replace({'_': ' '})|title }}: {% if value is iterable %}{{ value|json_encode }}{% else %}{{ value }}{% endif %}
+
+{% endfor %}
+{% endif %}
+
+Timestamp: {{ timestamp|date('Y-m-d H:i:s') }}
+
+---
+Symfony Open System Monitor

@@ -1,0 +1,3 @@
+symfony_open_system_monitor:
+    resource: ../src/Controller/
+    type: attribute

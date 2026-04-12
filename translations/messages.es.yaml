@@ -1,0 +1,37 @@
+monitor:
+    title: "Open System Monitor"
+    logout: "Cerrar sesión"
+    refresh:
+        no_refresh: "Sin actualización"
+        seconds: "%count%s"
+        minutes: "%count%min"
+    stats:
+        total: "Total"
+        healthy: "Saludable"
+        failed: "Fallido"
+        warning: "Advertencia"
+    table:
+        monitor_name: "Nombre del monitor"
+        type: "Tipo"
+        schedule: "Programación"
+        last_check: "Última verificación"
+        failures: "fallos"
+    activity:
+        recent: "Actividad reciente"
+        entries: "entradas"
+    status:
+        ok: "OK"
+        failure: "Fallido"
+        warning: "Advertencia"
+    updated: "Actualizado"
+    no_rules: "No hay reglas de monitoreo configuradas."
+
+schedule:
+    raw: "%cron%"
+    every_minute: "Cada minuto"
+    every_n_minutes: "Cada %n% min"
+    hourly_at: "Cada hora a :%minute%"
+    daily_at: "Diario a las %time%"
+    weekly_at: "Semanal a las %time%"
+    weekly_on: "Semanal"
+    monthly_on: "Mensual el día %day%"

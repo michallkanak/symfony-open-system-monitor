@@ -1,0 +1,34 @@
+{# Slack notification template (JSON) #}
+{
+    "text": "{{ title }}",
+    "attachments": [
+        {
+            "color": "{% if is_failure %}danger{% elseif status == 'warning' %}warning{% elseif status == 'recovery' %}good{% else %}#36a64f{% endif %}",
+            "title": "{{ rule_name }}",
+            "text": "{{ message }}",
+            "fields": [
+                {
+                    "title": "Status",
+                    "value": "{{ status|upper }}",
+                    "short": true
+                },
+                {
+                    "title": "Time",
+                    "value": "{{ timestamp|date('Y-m-d H:i:s') }}",
+                    "short": true
+                }
+                {% if metadata is not empty %}
+                {% for key, value in metadata %}
+                ,{
+                    "title": "{{ key|replace({'_': ' '})|title }}",
+                    "value": "{{ value }}",
+                    "short": true
+                }
+                {% endfor %}
+                {% endif %}
+            ],
+            "footer": "Symfony Monitor",
+            "ts": {{ timestamp|date('U') }}
+        }
+    ]
+}

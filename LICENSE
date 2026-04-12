@@ -1,0 +1,73 @@
+# Open System Monitor License
+
+Copyright (c) 2025-2026 Michał Kanak
+Contact: kanakmichal[at]gmail.com
+Repository: https://github.com/michallkanak/symfony-open-system-monitor
+
+## License Terms
+
+### Free Use (Small Companies & Personal Projects)
+
+Permission is hereby granted, free of charge, to any individual or organization
+with fewer than 100 employees obtaining a copy of this software and associated
+documentation files (the "Software"), to use, copy, and modify the Software for
+internal use only, subject to the following conditions:
+
+1. The above copyright notice, this permission notice, and author attribution
+   shall be included in all copies or substantial portions of the Software.
+
+2. Attribution to the original author (Michał Kanak) must be preserved in any
+   derivative works, including but not limited to:
+   - The LICENSE file
+   - Any "About" or "Credits" section in the software
+   - The footer or documentation of any status pages or user interfaces
+
+### Prohibited Uses (License Required)
+
+The following uses are PROHIBITED without obtaining a commercial license,
+regardless of company size:
+
+1. **SaaS/Hosted Services**: Using this Software as part of a Software-as-a-Service
+   offering, hosted service, or any multi-tenant platform where the Software's
+   functionality is provided to third parties.
+
+2. **Resale**: Selling, sublicensing, or redistributing this Software as a
+   standalone product or as part of another product for commercial gain.
+
+3. **White-labeling**: Rebranding this Software and offering it as your own product.
+
+### Commercial License (Large Companies)
+
+Organizations with 100 or more employees must obtain a commercial license from
+the author before using this software in any capacity (development, testing,
+or production).
+
+To obtain a commercial license, please contact:
+
+- Email: kanakmichal[at]gmail.com
+- GitHub: https://github.com/michallkanak
+
+### Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Summary
+
+| Use Case                         | License Required                   |
+| -------------------------------- | ---------------------------------- |
+| Personal projects                | ✅ Free (with attribution)         |
+| Small companies (<100 employees) | ✅ Free (with attribution)         |
+| Open source projects             | ✅ Free (with attribution)         |
+| Modifying for internal use       | ✅ Free (with attribution)         |
+| Large companies (≥100 employees) | ❌ **Commercial license required** |
+| **SaaS / Hosted service**        | ❌ **Commercial license required** |
+| **Reselling / Sublicensing**     | ❌ **Commercial license required** |
+| **White-labeling**               | ❌ **Commercial license required** |

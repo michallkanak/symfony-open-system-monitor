@@ -1,0 +1,12 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    excludePaths:
+        - src/Bundle/DependencyInjection
+        - laravel-adapter  # Requires Laravel framework
+        - tests
+    ignoreErrors:
+        # Allow missing array typehints
+        -
+            identifier: missingType.iterableValue

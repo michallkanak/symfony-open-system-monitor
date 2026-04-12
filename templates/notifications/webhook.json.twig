@@ -1,0 +1,18 @@
+{# Webhook notification template (JSON) #}
+{
+    "alert": "{{ rule_name }}",
+    "title": "{{ title }}",
+    "status": "{{ status }}",
+    "message": "{{ message }}",
+    "timestamp": "{{ timestamp|date('c') }}",
+    "is_success": {{ is_success ? 'true' : 'false' }},
+    "is_failure": {{ is_failure ? 'true' : 'false' }}{% if metadata is not empty %},
+    "metadata": {
+        {% set first = true %}
+        {% for key, value in metadata %}
+        {% if not first %},{% endif %}
+        "{{ key }}": "{{ value }}"
+        {% set first = false %}
+        {% endfor %}
+    }{% endif %}
+}

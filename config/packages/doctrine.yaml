@@ -1,0 +1,11 @@
+# Doctrine ORM configuration for Symfony Open System Monitor
+
+doctrine:
+    orm:
+        mappings:
+            SymfonyOpenSystemMonitor:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/vendor/michallkanak/symfony-open-system-monitor/src/Entity'
+                prefix: 'SymfonyOpenSystemMonitor\Entity'
+                alias: SymfonyOpenSystemMonitor

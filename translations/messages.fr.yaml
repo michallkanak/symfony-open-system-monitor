@@ -1,0 +1,37 @@
+monitor:
+    title: "Open System Monitor"
+    logout: "Déconnexion"
+    refresh:
+        no_refresh: "Pas de rafraîchissement"
+        seconds: "%count%s"
+        minutes: "%count%min"
+    stats:
+        total: "Total"
+        healthy: "Sain"
+        failed: "Échoué"
+        warning: "Avertissement"
+    table:
+        monitor_name: "Nom du moniteur"
+        type: "Type"
+        schedule: "Planification"
+        last_check: "Dernière vérification"
+        failures: "échecs"
+    activity:
+        recent: "Activité récente"
+        entries: "entrées"
+    status:
+        ok: "OK"
+        failure: "Échec"
+        warning: "Avertissement"
+    updated: "Mis à jour"
+    no_rules: "Aucune règle de surveillance configurée."
+
+schedule:
+    raw: "%cron%"
+    every_minute: "Chaque minute"
+    every_n_minutes: "Toutes les %n% min"
+    hourly_at: "Toutes les heures à :%minute%"
+    daily_at: "Quotidien à %time%"
+    weekly_at: "Hebdomadaire à %time%"
+    weekly_on: "Hebdomadaire"
+    monthly_on: "Mensuel le %day%"

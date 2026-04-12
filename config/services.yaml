@@ -1,0 +1,181 @@
+parameters:
+    smtp_port_default: 587
+    smtp_host_default: ''
+    smtp_username_default: ''
+    smtp_password_default: ''
+    smtp_encryption_default: ''
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # Make classes in src/ available as services
+    SymfonyOpenSystemMonitor\:
+        resource: '../src/'
+        exclude:
+            - '../src/Bundle/'
+            - '../src/Entity/'
+            - '../src/DependencyInjection/'
+
+    # Rate Limiter
+    monitor.rate_limiter:
+        class: SymfonyOpenSystemMonitor\RateLimit\NotificationRateLimiter
+        arguments:
+            $limits: '%monitor.rate_limits%'
+            $cacheDir: '%kernel.cache_dir%/monitor'
+
+    SymfonyOpenSystemMonitor\RateLimit\NotificationRateLimiter:
+        alias: monitor.rate_limiter
+
+    # Request Monitor Subscriber
+    SymfonyOpenSystemMonitor\EventSubscriber\RequestMonitorSubscriber:
+        arguments:
+            $enabled: '%monitor.request_based.enabled%'
+            $executeEveryRequests: '%monitor.request_based.execute_every%'
+            $cacheDir: '%kernel.cache_dir%/monitor'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    # Monitor Types
+    SymfonyOpenSystemMonitor\MonitorType\UrlMonitorType:
+        tags: ['monitor.type']
+
+    SymfonyOpenSystemMonitor\MonitorType\RoutingMonitorType:
+        tags: ['monitor.type']
+
+    SymfonyOpenSystemMonitor\MonitorType\EntityMonitorType:
+        arguments:
+            $evaluators: !tagged_iterator condition.evaluator
+        tags: ['monitor.type']
+
+    # Notification Channels
+    SymfonyOpenSystemMonitor\NotificationChannel\EmailChannel:
+        arguments:
+            $mailer: '@?mailer'
+            $smtpHost: '%env(string:SMTP_HOST)%'
+            $smtpPort: '%env(int:SMTP_PORT)%'
+            $smtpUsername: '%env(string:SMTP_USERNAME)%'
+            $smtpPassword: '%env(string:SMTP_PASSWORD)%'
+            $smtpEncryption: '%env(string:SMTP_ENCRYPTION)%'
+        tags: ['notification.channel']
+
+    SymfonyOpenSystemMonitor\NotificationChannel\TelegramChannel:
+        tags: ['notification.channel']
+
+    SymfonyOpenSystemMonitor\NotificationChannel\WebhookChannel:
+        tags: ['notification.channel']
+
+    SymfonyOpenSystemMonitor\NotificationChannel\SlackChannel:
+        tags: ['notification.channel']
+
+    SymfonyOpenSystemMonitor\NotificationChannel\DiscordChannel:
+        tags: ['notification.channel']
+
+    SymfonyOpenSystemMonitor\NotificationChannel\SmsChannel:
+        tags: ['notification.channel']
+
+    # Condition Evaluators
+    SymfonyOpenSystemMonitor\ConditionEvaluator\CountNewConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\CountModifiedConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\AverageValueConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\DistinctCountConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\PercentageChangeConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\SumValueConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\MinMaxValueConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\ExistsConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    SymfonyOpenSystemMonitor\ConditionEvaluator\CustomQueryConditionEvaluator:
+        tags: ['condition.evaluator']
+
+    # Storage - will be aliased based on configuration
+    SymfonyOpenSystemMonitor\Storage\LogStorageInterface:
+        alias: 'monitor.log_storage'
+
+    SymfonyOpenSystemMonitor\Storage\AlertStateStorageInterface:
+        alias: 'monitor.alert_state_storage'
+
+    # Filesystem storage implementations
+    monitor.filesystem.log_storage:
+        class: SymfonyOpenSystemMonitor\Storage\FilesystemLogStorage
+        arguments:
+            $logPath: '%monitor.storage.filesystem.log_path%'
+
+    monitor.filesystem.alert_state_storage:
+        class: SymfonyOpenSystemMonitor\Storage\FilesystemAlertStateStorage
+        arguments:
+            $alertStatePath: '%monitor.storage.filesystem.alert_state_path%'
+
+    # Database storage implementations
+    monitor.database.log_storage:
+        class: SymfonyOpenSystemMonitor\Storage\DatabaseLogStorage
+
+    monitor.database.alert_state_storage:
+        class: SymfonyOpenSystemMonitor\Storage\DatabaseAlertStateStorage
+
+    # Redis storage implementations
+    monitor.redis.predis_client:
+        class: Predis\Client
+        arguments:
+            - '%monitor.storage.redis.dsn%'
+
+    monitor.redis.log_storage:
+        class: SymfonyOpenSystemMonitor\Storage\RedisLogStorage
+        arguments:
+            $redis: '@monitor.redis.predis_client'
+            $keyPrefix: '%monitor.storage.redis.key_prefix%'
+            $ttl: '%monitor.storage.redis.ttl%'
+
+    monitor.redis.alert_state_storage:
+        class: SymfonyOpenSystemMonitor\Storage\RedisAlertStateStorage
+        arguments:
+            $redis: '@monitor.redis.predis_client'
+            $keyPrefix: '%monitor.storage.redis.key_prefix%'
+
+    # Default to filesystem storage (can be overridden in Extension)
+    monitor.log_storage:
+        alias: 'monitor.filesystem.log_storage'
+
+    monitor.alert_state_storage:
+        alias: 'monitor.filesystem.alert_state_storage'
+
+    # Core Services
+    SymfonyOpenSystemMonitor\Core\Scheduler\CronScheduler: ~
+
+    SymfonyOpenSystemMonitor\Core\RuleEngine\RuleEngine:
+        arguments:
+            $rules: '%monitor.rules%'
+            $rateLimiter: '@monitor.rate_limiter'
+            $monitorTypes: !tagged_iterator monitor.type
+            $notificationChannels: !tagged_iterator notification.channel
+
+    # Controller
+    SymfonyOpenSystemMonitor\Controller\StatusPageController:
+        arguments:
+            $config: '%monitor.config%'
+        tags: ['controller.service_arguments']
+
+    # Command
+    SymfonyOpenSystemMonitor\Command\MonitoringRunCommand:
+        tags: ['console.command']
+
+    # Template Engine
+    SymfonyOpenSystemMonitor\Template\NotificationTemplateEngine:
+        arguments:
+            $defaultTemplatePath: '%kernel.project_dir%/templates/notifications'
+            $customTemplatePaths: '%monitor.template_paths%'

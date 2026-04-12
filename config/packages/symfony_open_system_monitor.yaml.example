@@ -1,0 +1,130 @@
+# Symfony Open System Monitor - Example Configuration
+
+symfony_open_system_monitor:
+    # Enable database-backed rules (in addition to YAML rules)
+    enable_database_rules: false
+
+    # Storage backend configuration
+    storage:
+        # Options: database, filesystem, redis
+        log_storage: filesystem
+        alert_state_storage: filesystem
+        
+        # Filesystem storage paths
+        filesystem:
+            log_path: '%kernel.project_dir%/var/monitoring/logs'
+            alert_state_path: '%kernel.project_dir%/var/monitoring/alerts'
+        
+        # Redis configuration (if using redis storage)
+        # redis:
+        #     dsn: '%env(REDIS_URL)%'
+        #     key_prefix: 'monitor:'
+
+    # Scheduler settings
+    scheduler:
+        lock_timeout: 3600
+        max_execution_time: 300
+
+    # Status page configuration
+    status_page:
+        enabled: true
+        path: '/monitoring/status'
+        password: '%env(MONITOR_STATUS_PASSWORD)%'
+
+    # =========================================================================
+    # Global notification profiles — define once, reference by name in rules.
+    # Use "use: profile_name" inside a rule's notifications list to reference
+    # a profile. You can still mix profiles with inline "channel:" entries.
+    # =========================================================================
+    notification_profiles:
+        admin_email:
+            channel: email
+            config:
+                to: '%env(MONITOR_EMAIL_TO)%'
+
+        oncall_sms:
+            channel: sms
+            config:
+                to: '%env(MONITOR_SMS_TO)%'
+                token: '%env(SMSAPI_TOKEN)%'
+
+        team_slack:
+            channel: slack
+            config:
+                webhook_url: '%env(SLACK_WEBHOOK_URL)%'
+                channel: '#alerts'
+
+        telegram_ops:
+            channel: telegram
+            config:
+                bot_token: '%env(TELEGRAM_BOT_TOKEN)%'
+                chat_id: '%env(TELEGRAM_CHAT_ID)%'
+
+    # Monitoring rules
+    rules:
+        # Example 1: URL Health Check — using notification profiles
+        - name: "Website Uptime"
+          type: url
+          config:
+              url: "https://example.com"
+              method: GET
+              expected_status: 200
+              timeout: 10
+          schedule:
+              cron: "*/5 * * * *"  # Every 5 minutes
+              remind_on_failure: true
+              remind_interval: 1800  # 30 minutes
+              notify_on_recovery: true
+          notifications:
+              - use: admin_email       # References the "admin_email" profile above
+              - use: oncall_sms        # References the "oncall_sms" profile above
+
+        # Example 2: API Endpoint Check — mixing profiles and inline definitions
+        - name: "API Health Check"
+          type: url
+          config:
+              url: "https://api.example.com/health"
+              method: GET
+              expected_status: 200
+              content_pattern: '"status":"healthy"'
+          schedule:
+              cron: "*/2 * * * *"  # Every 2 minutes
+              notify_on_recovery: true
+          notifications:
+              - use: team_slack        # References the "team_slack" profile
+              - channel: discord       # Inline definition (no profile needed)
+                config:
+                    webhook_url: '%env(DISCORD_WEBHOOK_URL)%'
+
+        # Example 3: Internal Route Check
+        - name: "Admin Dashboard Route"
+          type: routing
+          config:
+              route: "admin_dashboard"
+              expected_status: 200
+          schedule:
+              cron: "*/10 * * * *"  # Every 10 minutes
+          notifications:
+              - use: admin_email
+              - use: telegram_ops
+
+        # Example 4: Database Activity Monitoring (requires Doctrine)
+        # - name: "High User Registration Alert"
+        #   type: entity
+        #   config:
+        #       entity_class: "App\\Entity\\User"
+        #       field: "createdAt"
+        #       conditions:
+        #           - type: "count_new"
+        #             time_period: "1 hour"
+        #             operator: ">"
+        #             threshold: 100
+        #   schedule:
+        #       cron: "0 * * * *"  # Every hour
+        #   notifications:
+        #       - use: admin_email
+        #       - use: team_slack
+        #       # Or inline if you need a one-off channel:
+        #       # - channel: webhook
+        #       #   config:
+        #       #       url: '%env(WEBHOOK_URL)%'
