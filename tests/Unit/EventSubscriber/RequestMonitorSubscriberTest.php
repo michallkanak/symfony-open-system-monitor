@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SymfonyOpenSystemMonitor\Tests\Unit\EventSubscriber;
 
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,11 +15,29 @@ use SymfonyOpenSystemMonitor\EventSubscriber\RequestMonitorSubscriber;
 
 class RequestMonitorSubscriberTest extends TestCase
 {
-    private $vfsRoot;
+    private $cacheDir;
 
     protected function setUp(): void
     {
-        $this->vfsRoot = vfsStream::setup('cache');
+        $this->cacheDir = sys_get_temp_dir().'/symfony-open-system-monitor-test-'.uniqid();
+        if (! is_dir($this->cacheDir)) {
+            mkdir($this->cacheDir, 0777, true);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if (is_dir($this->cacheDir)) {
+            $files = glob($this->cacheDir.'/*');
+            if (false !== $files) {
+                foreach ($files as $file) {
+                    if (is_file($file)) {
+                        unlink($file);
+                    }
+                }
+            }
+            rmdir($this->cacheDir);
+        }
     }
 
     public function testSubscribesToKernelTerminate(): void
@@ -43,7 +60,7 @@ class RequestMonitorSubscriberTest extends TestCase
             false, // disabled
             100,
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $event = $this->createTerminateEvent();
@@ -65,7 +82,7 @@ class RequestMonitorSubscriberTest extends TestCase
             true, // enabled
             10, // execute every 10 requests
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $event = $this->createTerminateEvent();
@@ -81,7 +98,7 @@ class RequestMonitorSubscriberTest extends TestCase
     public function testCounterPersistence(): void
     {
         $ruleEngine = $this->createMock(RuleEngine::class);
-        $cacheDir = $this->vfsRoot->url();
+        $cacheDir = $this->cacheDir;
 
         // First subscriber
         $subscriber1 = new RequestMonitorSubscriber($ruleEngine, true, 100, null, $cacheDir);
@@ -108,7 +125,7 @@ class RequestMonitorSubscriberTest extends TestCase
             true,
             100,
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $this->assertEquals(100, $subscriber->getRemainingRequests());
@@ -127,7 +144,7 @@ class RequestMonitorSubscriberTest extends TestCase
             true,
             100,
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $event = $this->createTerminateEvent();
@@ -154,7 +171,7 @@ class RequestMonitorSubscriberTest extends TestCase
             true,
             10,
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $event = $this->createTerminateEvent();
@@ -178,7 +195,7 @@ class RequestMonitorSubscriberTest extends TestCase
             false, // Disabled so it won't execute even on main request
             1,
             null,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         // Test passes if executeAllDueRules is never called (which is verified by mock)
@@ -207,7 +224,7 @@ class RequestMonitorSubscriberTest extends TestCase
             true,
             5,
             $logger,
-            $this->vfsRoot->url()
+            $this->cacheDir
         );
 
         $event = $this->createTerminateEvent();

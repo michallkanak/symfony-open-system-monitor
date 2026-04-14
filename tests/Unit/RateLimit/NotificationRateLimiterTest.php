@@ -4,22 +4,39 @@ declare(strict_types=1);
 
 namespace SymfonyOpenSystemMonitor\Tests\Unit\RateLimit;
 
-use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\TestCase;
 use SymfonyOpenSystemMonitor\RateLimit\NotificationRateLimiter;
 
 class NotificationRateLimiterTest extends TestCase
 {
-    private $vfsRoot;
+    private $cacheDir;
 
     protected function setUp(): void
     {
-        $this->vfsRoot = vfsStream::setup('cache');
+        $this->cacheDir = sys_get_temp_dir().'/symfony-open-system-monitor-test-'.uniqid();
+        if (! is_dir($this->cacheDir)) {
+            mkdir($this->cacheDir, 0777, true);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        if (is_dir($this->cacheDir)) {
+            $files = glob($this->cacheDir.'/*');
+            if (false !== $files) {
+                foreach ($files as $file) {
+                    if (is_file($file)) {
+                        unlink($file);
+                    }
+                }
+            }
+            rmdir($this->cacheDir);
+        }
     }
 
     public function testDefaultLimits(): void
     {
-        $limiter = new NotificationRateLimiter([], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter([], $this->cacheDir);
 
         // Email default: 500
         for ($i = 0; $i < 500; ++$i) {
@@ -45,7 +62,7 @@ class NotificationRateLimiterTest extends TestCase
         $limiter = new NotificationRateLimiter([
             'email' => 10,
             'sms' => 5,
-        ], $this->vfsRoot->url());
+        ], $this->cacheDir);
 
         // Test email limit of 10
         for ($i = 0; $i < 10; ++$i) {
@@ -66,7 +83,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testPerRuleTracking(): void
     {
-        $limiter = new NotificationRateLimiter(['email' => 10], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter(['email' => 10], $this->cacheDir);
 
         // Fill limit for rule1
         for ($i = 0; $i < 10; ++$i) {
@@ -82,7 +99,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testGetRemainingQuota(): void
     {
-        $limiter = new NotificationRateLimiter(['email' => 10], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter(['email' => 10], $this->cacheDir);
 
         $this->assertEquals(10, $limiter->getRemainingQuota('email', 'test_rule'));
 
@@ -98,7 +115,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testGetCurrentCount(): void
     {
-        $limiter = new NotificationRateLimiter([], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter([], $this->cacheDir);
 
         $this->assertEquals(0, $limiter->getCurrentCount('slack', 'api_check'));
 
@@ -111,7 +128,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testReset(): void
     {
-        $limiter = new NotificationRateLimiter(['email' => 5], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter(['email' => 5], $this->cacheDir);
 
         // Fill the limit
         for ($i = 0; $i < 5; ++$i) {
@@ -130,7 +147,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testResetAll(): void
     {
-        $limiter = new NotificationRateLimiter(['email' => 5], $this->vfsRoot->url());
+        $limiter = new NotificationRateLimiter(['email' => 5], $this->cacheDir);
 
         $limiter->recordSend('email', 'rule1');
         $limiter->recordSend('email', 'rule2');
@@ -149,7 +166,7 @@ class NotificationRateLimiterTest extends TestCase
 
     public function testPersistence(): void
     {
-        $cacheDir = $this->vfsRoot->url();
+        $cacheDir = $this->cacheDir;
 
         // Create limiter and record sends
         $limiter1 = new NotificationRateLimiter(['email' => 10], $cacheDir);
@@ -169,7 +186,7 @@ class NotificationRateLimiterTest extends TestCase
             'email' => 10,
             'sms' => 5,
             'slack' => 20,
-        ], $this->vfsRoot->url());
+        ], $this->cacheDir);
 
         // Use different amounts per channel
         $limiter->recordSend('email', 'rule1');
