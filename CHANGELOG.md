@@ -8,11 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## BETA [0.1.0] - 2026-04-12
 
 ### Added
+
 - **Monitor Types**
   - URL monitoring with HTTP client
   - Routing monitoring for internal Symfony routes
   - Entity monitoring with Doctrine (flexible condition system)
-  
 - **Notification Channels**
   - Email via Symfony Mailer (HTML + text)
   - Telegram Bot API integration
@@ -37,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Cron-based scheduling with configurable frequencies
   - Smart alerting (deduplication, recovery notifications, reminders)
   - Status page UI with password protection
-  - Multi-version Symfony support (5.4, 6.4, 7.x)
+  - Multi-version Symfony support (6.4, 7.x)
   - Comprehensive documentation
   - Unit tests
   - Laravel adapter guide
@@ -45,7 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Internationalization (i18n)**
   - Status page translations: English, Polish, German, Spanish, French
   - Human-readable schedule display with translations (e.g., "Every minute", "Daily at 08:00")
-  
 - **Availability Tracking**
   - Availability percentage displayed on status page (color-coded badge)
   - Cached availability stats in AlertState for optimal performance
@@ -67,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `--dry-run` option for preview
 
 ### Documentation
+
 - Installation guide
 - Configuration reference
 - Usage examples

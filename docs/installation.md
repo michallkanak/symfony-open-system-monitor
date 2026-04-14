@@ -4,11 +4,12 @@ This guide will walk you through installing and setting up the Symfony Open Syst
 
 ## Requirements
 
-- PHP 8.1 or higher
-- Symfony 5.4, 6.4, or 7.x
+- PHP 8.2 or higher
+- Symfony 6.4, or 7.x
 - Composer
 
 **Optional:**
+
 - Doctrine ORM (if using database storage)
 - Redis PHP extension (if using Redis storage)
 - Symfony Mailer (for email notifications)
@@ -37,6 +38,7 @@ return [
 **No additional installation required.** This is the default storage backend.
 
 Logs and alert states are stored as JSON files in:
+
 - `var/monitoring/logs/` - Monitoring logs
 - `var/monitoring/alerts/` - Alert states
 
@@ -51,17 +53,18 @@ chmod -R 775 var/monitoring
 
 ```yaml
 symfony_open_system_monitor:
-    storage:
-        log_storage: filesystem
-        alert_state_storage: filesystem
-        filesystem:
-            log_path: '%kernel.project_dir%/var/monitoring/logs'
-            alert_state_path: '%kernel.project_dir%/var/monitoring/alerts'
+  storage:
+    log_storage: filesystem
+    alert_state_storage: filesystem
+    filesystem:
+      log_path: "%kernel.project_dir%/var/monitoring/logs"
+      alert_state_path: "%kernel.project_dir%/var/monitoring/alerts"
 ```
 
 ### Option B: Database Storage
 
 **Supports any database compatible with Doctrine ORM:**
+
 - ✅ MySQL / MariaDB
 - ✅ PostgreSQL
 - ✅ SQLite
@@ -107,6 +110,7 @@ php bin/console doctrine:migrations:migrate
 ```
 
 This will create the following tables:
+
 - `monitor_logs` - Stores monitoring execution history
 - `monitor_alert_states` - Stores alert state for each monitoring rule
 
@@ -132,9 +136,9 @@ php bin/console doctrine:query:sql "SHOW TABLES"
 
 ```yaml
 symfony_open_system_monitor:
-    storage:
-        log_storage: database
-        alert_state_storage: database
+  storage:
+    log_storage: database
+    alert_state_storage: database
 ```
 
 ### Option C: Redis Storage
@@ -167,12 +171,12 @@ REDIS_URL=redis://localhost:6379
 
 ```yaml
 symfony_open_system_monitor:
-    storage:
-        log_storage: redis
-        alert_state_storage: redis
-        redis:
-            dsn: '%env(REDIS_URL)%'
-            key_prefix: 'monitor:'
+  storage:
+    log_storage: redis
+    alert_state_storage: redis
+    redis:
+      dsn: "%env(REDIS_URL)%"
+      key_prefix: "monitor:"
 ```
 
 ## Step 3: Configure Environment Variables
@@ -199,27 +203,27 @@ Create `config/packages/symfony_open_system_monitor.yaml`:
 
 ```yaml
 symfony_open_system_monitor:
-    storage:
-        log_storage: filesystem  # or: database, redis
-        alert_state_storage: filesystem
-    
-    status_page:
-        enabled: true
-        path: '/monitoring/status'
-        password: '%env(MONITOR_STATUS_PASSWORD)%'
-    
-    rules:
-        - name: "Application Health Check"
-          type: url
+  storage:
+    log_storage: filesystem # or: database, redis
+    alert_state_storage: filesystem
+
+  status_page:
+    enabled: true
+    path: "/monitoring/status"
+    password: "%env(MONITOR_STATUS_PASSWORD)%"
+
+  rules:
+    - name: "Application Health Check"
+      type: url
+      config:
+        url: "https://yourapp.com/health"
+        expected_status: 200
+      schedule:
+        cron: "*/5 * * * *"
+      notifications:
+        - channel: email
           config:
-              url: "https://yourapp.com/health"
-              expected_status: 200
-          schedule:
-              cron: "*/5 * * * *"
-          notifications:
-              - channel: email
-                config:
-                    to: '%env(MONITOR_EMAIL_TO)%'
+            to: "%env(MONITOR_EMAIL_TO)%"
 ```
 
 ## Step 5: Set Up Cron Job
@@ -270,17 +274,20 @@ If you get "Bundle not found" error:
 If you encounter migration issues:
 
 **Standard approach:**
+
 ```bash
 php bin/console doctrine:migrations:diff
 php bin/console doctrine:migrations:migrate
 ```
 
 **Quick fix for development:**
+
 ```bash
 php bin/console doctrine:schema:update --force
 ```
 
 If you get errors:
+
 1. Ensure database connection is correct in `.env`
 2. Create database: `php bin/console doctrine:database:create`
 3. Check Doctrine Migrations is installed: `composer require doctrine/doctrine-migrations-bundle`

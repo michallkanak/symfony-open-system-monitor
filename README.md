@@ -4,8 +4,8 @@
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg)](https://phpstan.org/)
 [![Code Style](https://img.shields.io/badge/code%20style-PHP--CS--Fixer-orange.svg)](https://cs.symfony.com/)
 [![Packagist Version](https://img.shields.io/packagist/v/michallkanak/symfony-open-system-monitor.svg)](https://packagist.org/packages/michallkanak/symfony-open-system-monitor)
-[![Symfony Version](https://img.shields.io/badge/Symfony-5.4%20%7C%206.4%20%7C%207.x-blue.svg)](https://symfony.com/)
-[![PHP Version](https://img.shields.io/badge/PHP-8.1%2B-purple.svg)](https://www.php.net/)
+[![Symfony Version](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x-blue.svg)](https://symfony.com/)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-Custom-blue.svg)](LICENSE)
 
 _A flexible, extensible monitoring bundle for Symfony applications. Monitor URLs, routes, database entities, and custom metrics with configurable rules and multi-channel notifications._
@@ -96,7 +96,7 @@ symfony_open_system_monitor:
       schedule:
         cron: "*/5 * * * *"
       notifications:
-        - use: admin_email   # ← profile reference (or use inline: channel: email)
+        - use: admin_email # ← profile reference (or use inline: channel: email)
 ```
 
 ### Environment Variables
