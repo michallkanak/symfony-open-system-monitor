@@ -7,7 +7,7 @@ namespace SymfonyOpenSystemMonitor\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use SymfonyOpenSystemMonitor\Core\RuleEngine\RuleEngine;
 use SymfonyOpenSystemMonitor\Storage\AlertStateStorageInterface;
 use SymfonyOpenSystemMonitor\Storage\LogStorageInterface;
@@ -69,7 +69,7 @@ class StatusPageController extends AbstractController
             $logCount = $alertState?->getTotalChecks() ?? 0;
 
             // If no cached availability, calculate from storage (for backwards compatibility)
-            if (null === $availability && null !== $this->logStorage) {
+            if (null === $availability) {
                 $availabilityStats = $this->logStorage->getAvailabilityStats($ruleId);
                 $logCount = $availabilityStats['total'];
                 if ($logCount > 0) {

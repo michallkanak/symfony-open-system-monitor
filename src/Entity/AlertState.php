@@ -23,16 +23,16 @@ class AlertState
     private string $currentState = 'ok'; // 'ok', 'warning', 'failure'
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeInterface $lastNotificationAt = null;
+    private ?\DateTimeImmutable $lastNotificationAt = null;
 
     #[ORM\Column(type: 'integer')]
     private int $failureCount = 0;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeInterface $firstFailureAt = null;
+    private ?\DateTimeImmutable $firstFailureAt = null;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeInterface $lastCheckAt = null;
+    private ?\DateTimeImmutable $lastCheckAt = null;
 
     #[ORM\Column(type: 'float', nullable: true)]
     private ?float $availability = null;
@@ -44,7 +44,7 @@ class AlertState
     private int $successChecks = 0;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeInterface $lastAvailabilityUpdate = null;
+    private ?\DateTimeImmutable $lastAvailabilityUpdate = null;
 
     public function __construct(string $ruleId)
     {
@@ -81,7 +81,7 @@ class AlertState
         return 'failure' === $this->currentState;
     }
 
-    public function getLastNotificationAt(): ?\DateTimeInterface
+    public function getLastNotificationAt(): ?\DateTimeImmutable
     {
         return $this->lastNotificationAt;
     }
@@ -91,12 +91,12 @@ class AlertState
         return $this->failureCount;
     }
 
-    public function getFirstFailureAt(): ?\DateTimeInterface
+    public function getFirstFailureAt(): ?\DateTimeImmutable
     {
         return $this->firstFailureAt;
     }
 
-    public function getLastCheckAt(): ?\DateTimeInterface
+    public function getLastCheckAt(): ?\DateTimeImmutable
     {
         return $this->lastCheckAt;
     }
@@ -151,7 +151,7 @@ class AlertState
         return $this->successChecks;
     }
 
-    public function getLastAvailabilityUpdate(): ?\DateTimeInterface
+    public function getLastAvailabilityUpdate(): ?\DateTimeImmutable
     {
         return $this->lastAvailabilityUpdate;
     }

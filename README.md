@@ -4,7 +4,7 @@
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%208-brightgreen.svg)](https://phpstan.org/)
 [![Code Style](https://img.shields.io/badge/code%20style-PHP--CS--Fixer-orange.svg)](https://cs.symfony.com/)
 [![Packagist Version](https://img.shields.io/packagist/v/michallkanak/symfony-open-system-monitor.svg)](https://packagist.org/packages/michallkanak/symfony-open-system-monitor)
-[![Symfony Version](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x-blue.svg)](https://symfony.com/)
+[![Symfony Version](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x%20%7C%208.x-blue.svg)](https://symfony.com/)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-Custom-blue.svg)](LICENSE)
 
@@ -54,7 +54,15 @@ Dark mode:
 - 🔧 **Highly Extensible**: Interface-based design for custom monitor types, conditions, and channels
 - 📈 **Status Dashboard**: Optional password-protected monitoring overview
 - 🎯 **Smart Alerting**: Prevent duplicate notifications, recovery alerts, and reminders
-- 🚀 **Framework Support**: Symfony 6.4-7.x (PHP >= 8.2)
+- 🚀 **Framework Support**: Symfony 6.4, 7.x and 8.x
+
+## Compatibility
+
+| Symfony | PHP |
+|---------|-----|
+| 6.4 | 8.2+ |
+| 7.x | 8.2+ |
+| 8.x | 8.4+ |
 
 ## Quick Start
 

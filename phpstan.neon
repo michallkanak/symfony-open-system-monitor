@@ -1,10 +1,17 @@
+includes:
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-doctrine/rules.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-symfony/rules.neon
 parameters:
     level: 8
     paths:
         - src
     excludePaths:
-        - src/Bundle/DependencyInjection
-        - laravel-adapter  # Requires Laravel framework
+        - src/Bundle/DependencyInjection (?)
+        - laravel-adapter (?) # Requires Laravel framework
         - tests
     ignoreErrors:
         # Allow missing array typehints

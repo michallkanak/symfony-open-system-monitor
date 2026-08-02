@@ -21,7 +21,7 @@ class MonitorLog
     private string $ruleId;
 
     #[ORM\Column(type: 'datetime_immutable')]
-    private \DateTimeInterface $timestamp;
+    private \DateTimeImmutable $timestamp;
 
     #[ORM\Column(type: 'boolean')]
     private bool $success;
@@ -60,7 +60,7 @@ class MonitorLog
         return $this->ruleId;
     }
 
-    public function getTimestamp(): \DateTimeInterface
+    public function getTimestamp(): \DateTimeImmutable
     {
         return $this->timestamp;
     }

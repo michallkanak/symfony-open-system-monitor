@@ -5,7 +5,7 @@ This guide will walk you through installing and setting up the Symfony Open Syst
 ## Requirements
 
 - PHP 8.2 or higher
-- Symfony 6.4, or 7.x
+- Symfony 6.4, 7.x or 8.x (Symfony 8 requires PHP 8.4+)
 - Composer
 
 **Optional:**
