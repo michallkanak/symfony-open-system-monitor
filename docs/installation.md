@@ -6,6 +6,7 @@ This guide will walk you through installing and setting up the Symfony Open Syst
 
 - PHP 8.2 or higher
 - Symfony 6.4, 7.x or 8.x (Symfony 8 requires PHP 8.4+)
+- Symfony HttpClient is installed with the bundle for URL checks and HTTP notifications.
 - Composer
 
 **Optional:**
@@ -158,7 +159,7 @@ sudo apt-get install php-redis
 **Install Predis client:**
 
 ```bash
-composer require predis/predis
+composer require "predis/predis:^3.8.2"
 ```
 
 **Configure Redis connection in `.env`:**

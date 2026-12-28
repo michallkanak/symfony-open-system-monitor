@@ -22,7 +22,6 @@ class ExtensionResolverTest extends TestCase
     {
         $this->extension = new SymfonyOpenSystemMonitorExtension();
         $this->resolver = new \ReflectionMethod($this->extension, 'resolveNotificationProfiles');
-        $this->resolver->setAccessible(true);
     }
 
     public function testInlineChannelNotificationIsPassedThrough(): void

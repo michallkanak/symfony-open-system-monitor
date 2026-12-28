@@ -15,8 +15,8 @@ class RoutingMonitorTypeTest extends TestCase
 {
     public function testGetName(): void
     {
-        $router = $this->createMock(RouterInterface::class);
-        $kernel = $this->createMock(KernelInterface::class);
+        $router = $this->createStub(RouterInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $monitor = new RoutingMonitorType($router, $kernel);
 
         $this->assertEquals('routing', $monitor->getName());
@@ -24,8 +24,8 @@ class RoutingMonitorTypeTest extends TestCase
 
     public function testSupports(): void
     {
-        $router = $this->createMock(RouterInterface::class);
-        $kernel = $this->createMock(KernelInterface::class);
+        $router = $this->createStub(RouterInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $monitor = new RoutingMonitorType($router, $kernel);
 
         $this->assertTrue($monitor->supports('routing'));
@@ -39,12 +39,12 @@ class RoutingMonitorTypeTest extends TestCase
         $routeCollection->add('admin_dashboard', $route);
 
         $router = $this->createMock(RouterInterface::class);
-        $router->method('generate')
+        $router->expects($this->once())->method('generate')
             ->with('admin_dashboard', [], RouterInterface::ABSOLUTE_URL)
             ->willReturn('https://example.com/admin/dashboard');
         $router->method('getRouteCollection')->willReturn($routeCollection);
 
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $monitor = new RoutingMonitorType($router, $kernel);
 
         $result = $monitor->execute([
@@ -60,10 +60,10 @@ class RoutingMonitorTypeTest extends TestCase
     {
         $routeCollection = new RouteCollection();
 
-        $router = $this->createMock(RouterInterface::class);
+        $router = $this->createStub(RouterInterface::class);
         $router->method('getRouteCollection')->willReturn($routeCollection);
 
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $monitor = new RoutingMonitorType($router, $kernel);
 
         $result = $monitor->execute([
@@ -76,8 +76,8 @@ class RoutingMonitorTypeTest extends TestCase
 
     public function testExecuteThrowsExceptionOnMissingRoute(): void
     {
-        $router = $this->createMock(RouterInterface::class);
-        $kernel = $this->createMock(KernelInterface::class);
+        $router = $this->createStub(RouterInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $monitor = new RoutingMonitorType($router, $kernel);
 
         $this->expectException(\InvalidArgumentException::class);

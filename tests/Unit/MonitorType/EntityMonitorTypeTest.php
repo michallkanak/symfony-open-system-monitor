@@ -28,7 +28,7 @@ class EntityMonitorTypeTest extends TestCase
 
     public function testExecuteWithPassingCondition(): void
     {
-        $evaluator = $this->createMock(ConditionEvaluatorInterface::class);
+        $evaluator = $this->createStub(ConditionEvaluatorInterface::class);
         $evaluator->method('getName')->willReturn('count_new');
         $evaluator->method('evaluate')
             ->willReturn(new ConditionResult(true, 100, 50, 'Passed'));
@@ -48,7 +48,7 @@ class EntityMonitorTypeTest extends TestCase
 
     public function testExecuteWithFailingCondition(): void
     {
-        $evaluator = $this->createMock(ConditionEvaluatorInterface::class);
+        $evaluator = $this->createStub(ConditionEvaluatorInterface::class);
         $evaluator->method('getName')->willReturn('count_new');
         $evaluator->method('evaluate')
             ->willReturn(new ConditionResult(false, 25, 50, 'Failed'));
@@ -67,12 +67,12 @@ class EntityMonitorTypeTest extends TestCase
 
     public function testExecuteWithMultipleConditions(): void
     {
-        $evaluator1 = $this->createMock(ConditionEvaluatorInterface::class);
+        $evaluator1 = $this->createStub(ConditionEvaluatorInterface::class);
         $evaluator1->method('getName')->willReturn('count_new');
         $evaluator1->method('evaluate')
             ->willReturn(new ConditionResult(true, 100, 50, 'Condition 1 passed'));
 
-        $evaluator2 = $this->createMock(ConditionEvaluatorInterface::class);
+        $evaluator2 = $this->createStub(ConditionEvaluatorInterface::class);
         $evaluator2->method('getName')->willReturn('average_value');
         $evaluator2->method('evaluate')
             ->willReturn(new ConditionResult(true, 75, 50, 'Condition 2 passed'));

@@ -42,7 +42,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testSubscribesToKernelTerminate(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $subscriber = new RequestMonitorSubscriber($ruleEngine, false, 100);
 
         $events = $subscriber::getSubscribedEvents();
@@ -97,7 +97,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testCounterPersistence(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $cacheDir = $this->cacheDir;
 
         // First subscriber
@@ -119,7 +119,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testGetRemainingRequests(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $subscriber = new RequestMonitorSubscriber(
             $ruleEngine,
             true,
@@ -138,7 +138,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testResetCounter(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $subscriber = new RequestMonitorSubscriber(
             $ruleEngine,
             true,
@@ -163,7 +163,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testCounterResetsAfterExecution(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $ruleEngine->method('executeAllDueRules')->willReturn([]);
 
         $subscriber = new RequestMonitorSubscriber(
@@ -205,7 +205,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testLogsExecutionWhenLoggerProvided(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
         $ruleEngine->method('executeAllDueRules')->willReturn(['rule1', 'rule2']);
 
         $logger = $this->createMock(LoggerInterface::class);
@@ -236,7 +236,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testIsEnabled(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
 
         $subscriberEnabled = new RequestMonitorSubscriber($ruleEngine, true, 100);
         $this->assertTrue($subscriberEnabled->isEnabled());
@@ -247,7 +247,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     public function testGetExecutionInterval(): void
     {
-        $ruleEngine = $this->createMock(RuleEngine::class);
+        $ruleEngine = $this->createStub(RuleEngine::class);
 
         $subscriber = new RequestMonitorSubscriber($ruleEngine, true, 250);
         $this->assertEquals(250, $subscriber->getExecutionInterval());
@@ -255,7 +255,7 @@ class RequestMonitorSubscriberTest extends TestCase
 
     private function createTerminateEvent(): TerminateEvent
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
         $request = new Request();
         $response = new Response();
 

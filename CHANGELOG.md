@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## BETA [0.1.2] - 2026-12-28
+
+### Changed
+
+- Add a Symfony 8.x check on PHP 8.5.
+- Update development checks to PHPUnit 11.5/12.5, PHPStan 2.4 and PHP-CS-Fixer 3.95.
+- Test Redis storage with Predis 3.8.
+- Declare Symfony HttpClient as a runtime dependency for URL checks and HTTP notifications.
+- Remove PHP 8.5 reflection deprecations in alert-state storage.
+
 ## BETA [0.1.1] - 2026-08-02
 
 ### Added

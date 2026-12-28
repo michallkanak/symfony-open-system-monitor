@@ -14,7 +14,7 @@ class CountNewConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new CountNewConditionEvaluator($em);
 
         $this->assertEquals('count_new', $evaluator->getName());
@@ -22,7 +22,7 @@ class CountNewConditionEvaluatorTest extends TestCase
 
     public function testSupports(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new CountNewConditionEvaluator($em);
 
         $this->assertTrue($evaluator->supports('count_new'));
@@ -31,17 +31,17 @@ class CountNewConditionEvaluatorTest extends TestCase
 
     public function testEvaluatePassesWhenAboveThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(150);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new CountNewConditionEvaluator($em);
@@ -61,17 +61,17 @@ class CountNewConditionEvaluatorTest extends TestCase
 
     public function testEvaluateFailsWhenBelowThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(50);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new CountNewConditionEvaluator($em);
@@ -87,7 +87,7 @@ class CountNewConditionEvaluatorTest extends TestCase
 
     public function testEvaluateThrowsExceptionOnMissingEntityClass(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new CountNewConditionEvaluator($em);
 
         $this->expectException(\InvalidArgumentException::class);

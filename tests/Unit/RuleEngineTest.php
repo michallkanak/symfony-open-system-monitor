@@ -38,7 +38,7 @@ class RuleEngineTest extends TestCase
             'config' => ['test' => true],
         ]];
 
-        $monitorType = $this->createMock(MonitorTypeInterface::class);
+        $monitorType = $this->createStub(MonitorTypeInterface::class);
         $monitorType->method('getName')->willReturn('test');
         $monitorType->method('execute')
             ->willReturn(new MonitorResult(true, 'Success'));
@@ -91,10 +91,10 @@ class RuleEngineTest extends TestCase
         $channel->method('getName')->willReturn('test');
         $channel->expects($this->once())->method('send');
 
-        $logStorage = $this->createMock(LogStorageInterface::class);
+        $logStorage = $this->createStub(LogStorageInterface::class);
         $logStorage->method('save');
 
-        $alertStateStorage = $this->createMock(AlertStateStorageInterface::class);
+        $alertStateStorage = $this->createStub(AlertStateStorageInterface::class);
         $alertStateStorage->method('get')->willReturn(new AlertState('test-rule'));
         $alertStateStorage->method('save');
 
@@ -117,8 +117,8 @@ class RuleEngineTest extends TestCase
         return new RuleEngine(
             rules: $rules,
             scheduler: new CronScheduler(),
-            logStorage: $this->createMock(LogStorageInterface::class),
-            alertStateStorage: $this->createMock(AlertStateStorageInterface::class),
+            logStorage: $this->createStub(LogStorageInterface::class),
+            alertStateStorage: $this->createStub(AlertStateStorageInterface::class),
             logger: null,
             monitorTypes: $monitorTypes,
             notificationChannels: []

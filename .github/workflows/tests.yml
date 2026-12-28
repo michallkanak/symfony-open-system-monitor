@@ -27,6 +27,9 @@ jobs:
           - php: '8.4'
             symfony: '^8.0'
             dependency-version: prefer-stable
+          - php: '8.5'
+            symfony: '^8.0'
+            dependency-version: prefer-stable
 
     services:
       mysql:
@@ -46,7 +49,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -60,11 +63,11 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
       - name: Cache composer dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ matrix.php }}-${{ matrix.symfony }}-${{ matrix.dependency-version }}-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-composer-${{ matrix.dependency-version }}-
+          key: ${{ runner.os }}-composer-${{ matrix.php }}-${{ matrix.symfony }}-${{ matrix.dependency-version }}-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-${{ matrix.php }}-${{ matrix.symfony }}-${{ matrix.dependency-version }}-
 
       - name: Select Symfony version
         run: |
@@ -75,12 +78,12 @@ jobs:
             "symfony/dependency-injection:${{ matrix.symfony }}" \
             "symfony/http-kernel:${{ matrix.symfony }}" \
             "symfony/yaml:${{ matrix.symfony }}" \
-            "symfony/lock:${{ matrix.symfony }}"
+            "symfony/lock:${{ matrix.symfony }}" \
+            "symfony/http-client:${{ matrix.symfony }}"
 
           composer require --dev --no-update \
             "symfony/phpunit-bridge:${{ matrix.symfony }}" \
-            "symfony/mailer:${{ matrix.symfony }}" \
-            "symfony/http-client:${{ matrix.symfony }}"
+            "symfony/mailer:${{ matrix.symfony }}"
 
       - name: Install dependencies
         run: composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-progress --with-all-dependencies
@@ -92,10 +95,10 @@ jobs:
           REDIS_URL: redis://127.0.0.1:6379
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v7
         if: matrix.php == '8.2' && matrix.symfony == '^7.0' && matrix.dependency-version == 'prefer-stable'
         with:
-          file: ./coverage.xml
+          files: ./coverage.xml
           fail_ci_if_error: false
 
   phpstan:
@@ -104,7 +107,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -125,7 +128,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -140,19 +143,13 @@ jobs:
       - name: Check for security vulnerabilities (Composer Audit)
         run: composer audit --no-dev --format=plain
 
-      - name: Install security checker
-        run: composer require --dev enlightn/security-checker --no-interaction
-
-      - name: Run security checker
-        run: vendor/bin/security-checker security:check composer.lock
-
   code-style:
     name: Code Style
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2

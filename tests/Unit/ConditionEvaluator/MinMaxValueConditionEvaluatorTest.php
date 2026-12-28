@@ -14,7 +14,7 @@ class MinMaxValueConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new MinMaxValueConditionEvaluator($em);
 
         $this->assertEquals('min_max_value', $evaluator->getName());
@@ -22,17 +22,17 @@ class MinMaxValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateMaxValue(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(50000);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new MinMaxValueConditionEvaluator($em);
@@ -51,15 +51,15 @@ class MinMaxValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateMinValue(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(10);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new MinMaxValueConditionEvaluator($em);
@@ -77,7 +77,7 @@ class MinMaxValueConditionEvaluatorTest extends TestCase
 
     public function testThrowsExceptionOnInvalidAggregation(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new MinMaxValueConditionEvaluator($em);
 
         $this->expectException(\InvalidArgumentException::class);
