@@ -14,7 +14,7 @@ class AverageValueConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new AverageValueConditionEvaluator($em);
 
         $this->assertEquals('average_value', $evaluator->getName());
@@ -22,17 +22,17 @@ class AverageValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateAverageAboveThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(75.5);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new AverageValueConditionEvaluator($em);
@@ -51,15 +51,15 @@ class AverageValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateWithoutTimePeriod(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(100.0);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new AverageValueConditionEvaluator($em);

@@ -44,31 +44,26 @@ class FilesystemAlertStateStorage implements AlertStateStorageInterface
 
         if (isset($data['current_state'])) {
             $prop = $reflection->getProperty('currentState');
-            $prop->setAccessible(true);
             $prop->setValue($state, $data['current_state']);
         }
 
         if (isset($data['last_notification_at'])) {
             $prop = $reflection->getProperty('lastNotificationAt');
-            $prop->setAccessible(true);
             $prop->setValue($state, new \DateTimeImmutable($data['last_notification_at']));
         }
 
         if (isset($data['failure_count'])) {
             $prop = $reflection->getProperty('failureCount');
-            $prop->setAccessible(true);
             $prop->setValue($state, $data['failure_count']);
         }
 
         if (isset($data['first_failure_at'])) {
             $prop = $reflection->getProperty('firstFailureAt');
-            $prop->setAccessible(true);
             $prop->setValue($state, new \DateTimeImmutable($data['first_failure_at']));
         }
 
         if (isset($data['last_check_at'])) {
             $prop = $reflection->getProperty('lastCheckAt');
-            $prop->setAccessible(true);
             $prop->setValue($state, new \DateTimeImmutable($data['last_check_at']));
         }
 

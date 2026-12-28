@@ -14,6 +14,8 @@ use SymfonyOpenSystemMonitor\MonitorType\UrlMonitorType;
 use SymfonyOpenSystemMonitor\NotificationChannel\EmailChannel;
 use SymfonyOpenSystemMonitor\Storage\FilesystemAlertStateStorage;
 use SymfonyOpenSystemMonitor\Storage\FilesystemLogStorage;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 class MonitoringIntegrationTest extends TestCase
 {
@@ -36,11 +38,11 @@ class MonitoringIntegrationTest extends TestCase
         // Create mocks
         $mockResponse = new MockResponse('OK', ['http_code' => 200]);
         $httpClient = new MockHttpClient($mockResponse);
-        $mailer = $this->createMock(MailerInterface::class);
+        $mailer = $this->createStub(MailerInterface::class);
 
         // Create components
         $urlMonitor = new UrlMonitorType($httpClient);
-        $emailChannel = new EmailChannel($mailer);
+        $emailChannel = new EmailChannel(new Environment(new ArrayLoader()), $mailer);
         $logStorage = new FilesystemLogStorage($this->tempDir.'/logs');
         $alertStateStorage = new FilesystemAlertStateStorage($this->tempDir.'/alerts');
 

@@ -30,11 +30,11 @@ class DatabaseAlertStateStorageTest extends TestCase
         $state->markAsFailure();
 
         $repository = $this->createMock(EntityRepository::class);
-        $repository->method('findOneBy')
+        $repository->expects($this->once())->method('findOneBy')
             ->with(['ruleId' => 'existing_rule'])
             ->willReturn($state);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repository);
 
         $storage = new DatabaseAlertStateStorage($em);
@@ -46,10 +46,10 @@ class DatabaseAlertStateStorageTest extends TestCase
 
     public function testGetNonExistentReturnsNull(): void
     {
-        $repository = $this->createMock(EntityRepository::class);
+        $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')->willReturn(null);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repository);
 
         $storage = new DatabaseAlertStateStorage($em);
@@ -62,7 +62,7 @@ class DatabaseAlertStateStorageTest extends TestCase
     {
         $state = new AlertState('delete_me');
 
-        $repository = $this->createMock(EntityRepository::class);
+        $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')->willReturn($state);
 
         $em = $this->createMock(EntityManagerInterface::class);
@@ -76,7 +76,7 @@ class DatabaseAlertStateStorageTest extends TestCase
 
     public function testDeleteNonExistentDoesNothing(): void
     {
-        $repository = $this->createMock(EntityRepository::class);
+        $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')->willReturn(null);
 
         $em = $this->createMock(EntityManagerInterface::class);
@@ -91,13 +91,13 @@ class DatabaseAlertStateStorageTest extends TestCase
     {
         $state = new AlertState('exists_test');
 
-        $repository = $this->createMock(EntityRepository::class);
+        $repository = $this->createStub(EntityRepository::class);
         $repository->method('findOneBy')
             ->willReturnCallback(function ($criteria) use ($state) {
                 return 'exists_test' === $criteria['ruleId'] ? $state : null;
             });
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repository);
 
         $storage = new DatabaseAlertStateStorage($em);

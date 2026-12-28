@@ -14,7 +14,7 @@ class SumValueConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new SumValueConditionEvaluator($em);
 
         $this->assertEquals('sum_value', $evaluator->getName());
@@ -22,7 +22,7 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testSupports(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new SumValueConditionEvaluator($em);
 
         $this->assertTrue($evaluator->supports('sum_value'));
@@ -31,17 +31,17 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateSumAboveThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(15000.50);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new SumValueConditionEvaluator($em);
@@ -62,17 +62,17 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateSumBelowThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(5000);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('where')->willReturnSelf();
         $qb->method('setParameter')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new SumValueConditionEvaluator($em);
@@ -90,15 +90,15 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testEvaluateWithoutTimePeriod(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')->willReturn(50000);
 
-        $qb = $this->createMock(QueryBuilder::class);
+        $qb = $this->createStub(QueryBuilder::class);
         $qb->method('select')->willReturnSelf();
         $qb->method('from')->willReturnSelf();
         $qb->method('getQuery')->willReturn($query);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQueryBuilder')->willReturn($qb);
 
         $evaluator = new SumValueConditionEvaluator($em);
@@ -115,7 +115,7 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testThrowsExceptionOnMissingEntityClass(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new SumValueConditionEvaluator($em);
 
         $this->expectException(\InvalidArgumentException::class);
@@ -126,7 +126,7 @@ class SumValueConditionEvaluatorTest extends TestCase
 
     public function testThrowsExceptionOnMissingField(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new SumValueConditionEvaluator($em);
 
         $this->expectException(\InvalidArgumentException::class);

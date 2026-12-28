@@ -12,7 +12,7 @@ class PercentageChangeConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new PercentageChangeConditionEvaluator($em);
 
         $this->assertEquals('percentage_change', $evaluator->getName());

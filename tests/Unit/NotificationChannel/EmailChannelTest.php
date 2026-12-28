@@ -15,8 +15,8 @@ class EmailChannelTest extends TestCase
 {
     public function testGetName(): void
     {
-        $twig = $this->createMock(Environment::class);
-        $mailer = $this->createMock(MailerInterface::class);
+        $twig = $this->createStub(Environment::class);
+        $mailer = $this->createStub(MailerInterface::class);
         $channel = new EmailChannel($twig, $mailer);
 
         $this->assertEquals('email', $channel->getName());
@@ -24,8 +24,8 @@ class EmailChannelTest extends TestCase
 
     public function testSupports(): void
     {
-        $twig = $this->createMock(Environment::class);
-        $mailer = $this->createMock(MailerInterface::class);
+        $twig = $this->createStub(Environment::class);
+        $mailer = $this->createStub(MailerInterface::class);
         $channel = new EmailChannel($twig, $mailer);
 
         $this->assertTrue($channel->supports('email'));
@@ -42,7 +42,7 @@ class EmailChannelTest extends TestCase
             metadata: ['key' => 'value']
         );
 
-        $twig = $this->createMock(Environment::class);
+        $twig = $this->createStub(Environment::class);
         $twig->method('render')
             ->willReturn('Test Rule Content');
 
@@ -63,8 +63,8 @@ class EmailChannelTest extends TestCase
 
     public function testSendThrowsExceptionOnMissingTo(): void
     {
-        $twig = $this->createMock(Environment::class);
-        $mailer = $this->createMock(MailerInterface::class);
+        $twig = $this->createStub(Environment::class);
+        $mailer = $this->createStub(MailerInterface::class);
         $channel = new EmailChannel($twig, $mailer);
         $notification = new Notification('Test', 'Message', 'Rule', 'failure');
 
@@ -75,8 +75,8 @@ class EmailChannelTest extends TestCase
 
     public function testSendThrowsExceptionOnMissingFrom(): void
     {
-        $twig = $this->createMock(Environment::class);
-        $mailer = $this->createMock(MailerInterface::class);
+        $twig = $this->createStub(Environment::class);
+        $mailer = $this->createStub(MailerInterface::class);
         $channel = new EmailChannel($twig, $mailer);
         $notification = new Notification('Test', 'Message', 'Rule', 'failure');
 
@@ -88,7 +88,7 @@ class EmailChannelTest extends TestCase
     public function testSendWithSmtpConfig(): void
     {
         // Create channel with SMTP config (no injected mailer)
-        $twig = $this->createMock(Environment::class);
+        $twig = $this->createStub(Environment::class);
         $channel = new EmailChannel(
             $twig,
             null, // no default mailer
@@ -107,7 +107,7 @@ class EmailChannelTest extends TestCase
     public function testThrowsExceptionWhenNoMailerConfigured(): void
     {
         // No default mailer, no SMTP config
-        $twig = $this->createMock(Environment::class);
+        $twig = $this->createStub(Environment::class);
         $channel = new EmailChannel($twig);
         $notification = new Notification('Test', 'Message', 'Rule', 'failure');
 

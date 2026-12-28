@@ -64,6 +64,8 @@ Dark mode:
 | 7.x | 8.2+ |
 | 8.x | 8.4+ |
 
+Use the latest patch of the Symfony branch your application runs. CI checks Symfony 6.4 and 7.x on PHP 8.2 and Symfony 8.x on PHP 8.4 and 8.5.
+
 ## Quick Start
 
 ### Installation
@@ -273,7 +275,7 @@ schedule:
 
 - **Database** - Doctrine ORM (MySQL, PostgreSQL, SQLite, etc.)
 - **Filesystem** - JSON files (default, zero dependencies)
-- **Redis** - High-performance via Predis
+- **Redis** - High-performance via Predis. Install it with `composer require 'predis/predis:^3.8.2'`.
 - **Custom** - Implement `LogStorageInterface` / `AlertStateStorageInterface` and register as a service
 
 ## Advanced Configuration
@@ -354,6 +356,19 @@ See [LICENSE](LICENSE) for details. Contact: kanakmichal[at]gmail.com
 
 **Michał Kanak** - [GitHub](https://github.com/michallkanak)
 kanakmichal[at]gmail.com
+
+## Development
+
+Install the development dependencies and run the checks from the repository root.
+
+```bash
+composer update
+composer test
+composer phpstan
+composer cs-check
+```
+
+Composer selects PHPUnit 11.5 on PHP 8.2 and PHPUnit 12.5 on newer PHP versions.
 
 ## Contributing
 

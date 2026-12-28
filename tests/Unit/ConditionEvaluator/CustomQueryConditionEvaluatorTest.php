@@ -13,7 +13,7 @@ class CustomQueryConditionEvaluatorTest extends TestCase
 {
     public function testGetName(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new CustomQueryConditionEvaluator($em);
 
         $this->assertEquals('custom_query', $evaluator->getName());
@@ -21,11 +21,11 @@ class CustomQueryConditionEvaluatorTest extends TestCase
 
     public function testEvaluateWithCustomDQL(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('setParameter')->willReturnSelf();
         $query->method('getSingleScalarResult')->willReturn(150);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQuery')->willReturn($query);
 
         $evaluator = new CustomQueryConditionEvaluator($em);
@@ -45,11 +45,11 @@ class CustomQueryConditionEvaluatorTest extends TestCase
 
     public function testEvaluateBelowThreshold(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('setParameter')->willReturnSelf();
         $query->method('getSingleScalarResult')->willReturn(25);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQuery')->willReturn($query);
 
         $evaluator = new CustomQueryConditionEvaluator($em);
@@ -65,11 +65,11 @@ class CustomQueryConditionEvaluatorTest extends TestCase
 
     public function testHandlesQueryException(): void
     {
-        $query = $this->createMock(Query::class);
+        $query = $this->createStub(Query::class);
         $query->method('getSingleScalarResult')
             ->willThrowException(new \Exception('Query failed'));
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('createQuery')->willReturn($query);
 
         $evaluator = new CustomQueryConditionEvaluator($em);
@@ -85,7 +85,7 @@ class CustomQueryConditionEvaluatorTest extends TestCase
 
     public function testThrowsExceptionOnMissingDQL(): void
     {
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $evaluator = new CustomQueryConditionEvaluator($em);
 
         $this->expectException(\InvalidArgumentException::class);
